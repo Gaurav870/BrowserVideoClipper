@@ -1,1 +1,40 @@
-<H1>Hello World</H1>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Clipper</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 20px auto; padding: 0 20px; }
+        .input-group, .controls { margin-top: 20px; }
+        video { width: 100%; max-height: 400px; display: block; margin-top: 10px; background: #000; }
+        input[type="text"], input[type="number"] { padding: 8px; width: 100%; box-sizing: border-box; }
+        .row { display: flex; gap: 10px; margin-top: 10px; }
+        .row div { flex: 1; }
+    </style>
+</head>
+<body>
+
+    <h2>Browser Video Clipper</h2>
+    
+    <div class="input-group">
+        <label for="video-url">Video URL:</label>
+        <input type="text" id="video-url" placeholder="Paste video URL here...">
+    </div>
+
+    <video id="video-player" controls></video>
+
+    <div class="controls">
+        <div class="row">
+            <div>
+                <label for="start-time">Start Time (sec):</label>
+                <input type="number" id="start-time" value="0">
+            </div>
+            <div>
+                <label for="end-time">End Time (sec):</label>
+                <input type="number" id="end-time" value="10">
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
