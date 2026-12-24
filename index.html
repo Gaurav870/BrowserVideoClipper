@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -18,7 +19,7 @@
     
     <div class="input-group">
         <label for="video-url">Video URL:</label>
-        <input type="text" id="video-url" placeholder="Paste video URL here...">
+        <input type="text" id="video-url" placeholder="Paste YouTube URL here...">
     </div>
 
     <video id="video-player" controls></video>
@@ -27,14 +28,39 @@
         <div class="row">
             <div>
                 <label for="start-time">Start Time (sec):</label>
-                <input type="number" id="start-time" value="0">
+                <input type="number" id="start-child" value="0">
             </div>
             <div>
                 <label for="end-time">End Time (sec):</label>
-                <input type="number" id="end-time" value="10">
+                <input type="number" id="end-child" value="10">
             </div>
         </div>
     </div>
-    <script>fetch('https://browservideoclipper.vercel.app')</script>
+
+    <script>
+        const BACKEND_URL = 'http://browservideoclipper.vercel.app';
+
+        const urlInput = document.getElementById('video-url');
+        const videoPlayer = document.getElementById('video-player');
+
+        urlInput.addEventListener('change', async () => {
+            const videoUrl = urlInput.value;
+            if (!videoUrl) return;
+
+            try {
+                const response = await fetch(`${BACKEND_URL}/api/extract?url=${encodeURIComponent(videoUrl)}`);
+                const data = await response.json();
+
+                if (data.streamUrl) {
+                    videoPlayer.src = data.streamUrl;
+                    videoPlayer.load();
+                } else {
+                    console.error('Failed to extract stream');
+                }
+            } catch (error) {
+                console.error('Error communicating with backend:', error);
+            }
+        });
+    </script>
 </body>
 </html>
